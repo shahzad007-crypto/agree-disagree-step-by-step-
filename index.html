@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 Task 2 Agree/Disagree Essay Practice Worksheet</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .status-correct {
+            border-left: 5px solid #16a34a !important;
+            background-color: #f0fdf4 !important;
+        }
+        .status-incorrect {
+            border-left: 5px solid #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+        .option-label {
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+        }
+        .option-label:hover {
+            background-color: #e0f2fe;
+        }
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .worksheet-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 text-slate-800">
+
+    <div class="worksheet-container max-w-4xl mx-auto bg-white shadow-xl rounded-xl border border-slate-200 p-5 sm:p-8 md:p-10">
+
+        <!-- HEADER BOX -->
+        <div class="border-2 border-sky-600 bg-sky-50/60 rounded-lg p-4 sm:p-5 text-center mb-5">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide text-slate-900 uppercase">
+                GE-3 TASK 2 AGREE/DISAGREE ESSAY PRACTICE WORKSHEET
+            </h1>
+            <p class="text-xs sm:text-sm md:text-base font-medium text-sky-700 mt-1">
+                Analytical / Balanced Evaluation Approach — High Salary vs. Job Satisfaction
+            </p>
+        </div>
+
+        <!-- STUDENT INFO BAR -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 mb-5 text-xs sm:text-sm font-semibold text-slate-700">
+            <div class="sm:col-span-6 flex items-center gap-2">
+                <label for="studentName" class="whitespace-nowrap">Student Name:</label>
+                <input type="text" id="studentName" class="w-full border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1 py-0.5 bg-transparent font-normal">
+            </div>
+            <div class="sm:col-span-3 flex items-center gap-2">
+                <label for="studentGroup" class="whitespace-nowrap">Group / Sec: GE-3</label>
+                <input type="text" id="studentGroup" class="w-full border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1 py-0.5 bg-transparent font-normal text-center">
+            </div>
+            <div class="sm:col-span-3 flex items-center gap-2">
+                <label for="studentDate" class="whitespace-nowrap">Date:</label>
+                <input type="text" id="studentDate" class="w-full border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1 py-0.5 bg-transparent font-normal text-center">
+            </div>
+        </div>
+
+        <!-- TOPIC & METHOD FOCUS GUIDE -->
+        <div class="border-2 border-sky-500 bg-sky-100/70 rounded-lg p-3.5 sm:p-4 mb-6 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <p class="mb-1">
+                <span class="font-bold text-slate-900">Topic Focus:</span> <em class="italic">"A high salary is more important than job satisfaction. To what extent do you agree or disagree?"</em>
+            </p>
+            <p class="mb-1">
+                <span class="font-bold text-slate-900">Method Focus:</span> Analytical / Balanced Evaluation Approach (Thesis introduces analysis; final position stated in conclusion).
+            </p>
+            <p>
+                <span class="font-bold text-slate-900">Scoring (32 Points Total):</span> Part 1 (5 pts) + Part 2 (4 pts) + Parts 3–5 MCQs (20 pts) + Final Conclusion Frame (3 pts).
+            </p>
+        </div>
+
+        <!-- SCORE BANNER (Hidden until submitted) -->
+        <div id="scoreBanner" class="hidden no-print mb-6 p-4 rounded-lg bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+            <div>
+                <span class="text-sm uppercase tracking-wider text-sky-300 font-bold">Total Score</span>
+                <p id="scoreText" class="text-xl sm:text-2xl font-extrabold">0 / 32</p>
+            </div>
+            <button type="button" onclick="resetWorksheet()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-semibold transition">
+                Reset All Answers
+            </button>
+        </div>
+
+        <!-- VALIDATION MESSAGE BOX (Hidden by default) -->
+        <div id="validationAlert" class="hidden no-print mb-6 p-4 rounded-lg bg-amber-50 border-l-4 border-amber-500 text-amber-900 flex items-center justify-between gap-3 shadow-sm">
+            <div class="text-sm font-medium">
+                <strong class="font-bold">Incomplete Worksheet:</strong> <span id="validationMessage">Please complete all items before submitting.</span>
+            </div>
+            <button type="button" onclick="document.getElementById('validationAlert').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold text-sm px-2 py-1">
+                ✕
+            </button>
+        </div>
+
+        <form id="essayWorksheetForm" onsubmit="event.preventDefault(); checkWorksheet();">
+
+            <!-- PART 1: INTRODUCTION & ANALYTICAL THESIS STATEMENT -->
+            <div class="mb-7">
+                <div class="bg-slate-900 text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-md mb-1.5">
+                    PART 1: INTRODUCTION &amp; ANALYTICAL THESIS STATEMENT (5 GUIDED SENTENCES)
+                </div>
+                <p class="text-xs text-slate-600 italic mb-2.5 px-1">
+                    Instructions: Fill in the missing blanks to complete a formal 4-part introduction paragraph. Avoid clichéd openings like "Some people believe that..." and use formal passive structures instead.
+                </p>
+
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                    <!-- P1_1 -->
+                    <div id="p1_1-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p1_1-input" class="block leading-relaxed">
+                            <span class="font-bold">1. Background Paraphrase Sentence:</span> It is argued that a high salary is the primary factor when choosing a career, rather than 
+                            <input type="text" id="p1_1-input" name="p1_1" placeholder="complete phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p1_1-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P1_2 -->
+                    <div id="p1_2-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p1_2-input" class="block leading-relaxed">
+                            <span class="font-bold">2. Opposing/Contextual Sentence:</span> There are arguments in favor of prioritizing financial compensation, whereas others place greater value on 
+                            <input type="text" id="p1_2-input" name="p1_2" placeholder="complete phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p1_2-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P1_3 -->
+                    <div id="p1_3-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p1_3-input" class="block leading-relaxed">
+                            <span class="font-bold">3. Analytical Thesis Statement (Method 3 Frame):</span> This essay will analyze the given proposition and I will state how far I agree to it in the 
+                            <input type="text" id="p1_3-input" name="p1_3" placeholder="missing word..." class="w-40 sm:w-52 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p1_3-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P1_4 -->
+                    <div id="p1_4-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p1_4-input" class="block leading-relaxed">
+                            <span class="font-bold">4. Body Paragraph 1 Outline Line:</span> To begin with, the first section of this essay will examine arguments supporting the importance of 
+                            <input type="text" id="p1_4-input" name="p1_4" placeholder="complete phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p1_4-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P1_5 -->
+                    <div id="p1_5-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p1_5-input" class="block leading-relaxed">
+                            <span class="font-bold">5. Body Paragraph 2 Outline Line:</span> On the other hand, the second section will evaluate counterarguments regarding the role of 
+                            <input type="text" id="p1_5-input" name="p1_5" placeholder="complete phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p1_5-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 2: BODY PARAGRAPHS 1 & 2 SENTENCE STARTERS -->
+            <div class="mb-7">
+                <div class="bg-slate-900 text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-md mb-1.5">
+                    PART 2: BODY PARAGRAPHS 1 &amp; 2 SENTENCE STARTERS (5 GUIDED SENTENCES)
+                </div>
+                <p class="text-xs text-slate-600 italic mb-2.5 px-1">
+                    Instructions: Complete the sentence starters below using formal academic language to set up topic sentences and transitions for Body 1 (Agree/For) and Body 2 (Disagree/Against).
+                </p>
+
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                    <!-- P2_1 -->
+                    <div id="p2_1-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p2_1-input" class="block leading-relaxed">
+                            <span class="font-bold">1. Body Paragraph 1 Topic Sentence (Reason in Favor):</span> There are strong reasons in favor of prioritizing a high salary, primarily because a larger income provides 
+                            <input type="text" id="p2_1-input" name="p2_1" placeholder="complete clause..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p2_1-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P2_2 -->
+                    <div id="p2_2-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p2_2-input" class="block leading-relaxed">
+                            <span class="font-bold">2. Body Paragraph 1 Supporting / Linking Line:</span> Furthermore, it is argued that earning a substantial income enables individuals to 
+                            <input type="text" id="p2_2-input" name="p2_2" placeholder="complete verb phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p2_2-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P2_3 (Model Transition Sentence - Provided) -->
+                    <div class="border border-sky-200 bg-sky-50/60 rounded-md p-3">
+                        <p class="leading-relaxed text-slate-800">
+                            <span class="font-bold text-sky-900">3. Transition Line to Body Paragraph 2 (Model Sentence):</span> On the other hand, there are also strong arguments against focusing solely on financial reward over personal fulfillment.
+                        </p>
+                    </div>
+
+                    <!-- P2_4 -->
+                    <div id="p2_4-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p2_4-input" class="block leading-relaxed">
+                            <span class="font-bold">4. Body Paragraph 2 Topic Sentence (Reason Against):</span> It is argued that job satisfaction is essential because working in a supportive, enjoyable environment leads to 
+                            <input type="text" id="p2_4-input" name="p2_4" placeholder="complete noun phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p2_4-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- P2_5 -->
+                    <div id="p2_5-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3 transition">
+                        <label for="p2_5-input" class="block leading-relaxed">
+                            <span class="font-bold">5. Body Paragraph 2 Supporting / Linking Line:</span> In addition, evidence suggests that long-term happiness at work prevents 
+                            <input type="text" id="p2_5-input" name="p2_5" placeholder="complete noun phrase..." class="w-56 sm:w-72 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                        </label>
+                        <p id="p2_5-feedback" class="hidden mt-1.5 text-xs font-semibold"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTS 3, 4 & 5 MULTIPLE-CHOICE CONTAINER -->
+            <div id="mcqContainer"></div>
+
+            <!-- FINAL CONCLUSION GUIDED SENTENCE FRAME -->
+            <div class="mb-7">
+                <div class="bg-slate-900 text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-md mb-1.5">
+                    FINAL CONCLUSION GUIDED SENTENCE FRAME (3 BLANKS)
+                </div>
+                <p class="text-xs text-slate-600 italic mb-2.5 px-1">
+                    Instructions: Complete the final conclusion paragraph by filling in the blanks below with your chosen position.
+                </p>
+
+                <div id="conc-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-4 text-xs sm:text-sm leading-loose transition">
+                    <p>
+                        In conclusion, after analyzing both sides of the issue, it is clear that while a high salary provides 
+                        <input type="text" id="c1-input" name="c1" aria-label="Conclusion Blank 1" placeholder="e.g., financial security" class="w-48 sm:w-60 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">, 
+                        job satisfaction plays a vital role in 
+                        <input type="text" id="c2-input" name="c2" aria-label="Conclusion Blank 2" placeholder="e.g., mental well-being and productivity" class="w-52 sm:w-64 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">. 
+                        Ultimately, I hold the position that 
+                        <input type="text" id="c3-input" name="c3" aria-label="Conclusion Blank 3" placeholder="state your clear final thesis stance..." class="w-full sm:w-4/5 border-b-2 border-slate-400 focus:border-sky-600 focus:outline-none px-1.5 py-0.5 bg-transparent font-medium text-sky-900">.
+                    </p>
+                    <p id="conc-feedback" class="hidden mt-2 text-xs font-semibold"></p>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="no-print flex flex-wrap items-center justify-center gap-4 pt-4 pb-6 border-t border-slate-200">
+                <button type="submit" class="px-8 py-3 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-lg shadow-md transition transform active:scale-95">
+                    Submit
+                </button>
+                <button type="button" onclick="window.print()" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg transition">
+                    Print Worksheet
+                </button>
+            </div>
+        </form>
+
+        <!-- SCORE SUMMARY MODAL (Hidden until submitted) -->
+        <div id="scoreModal" class="hidden no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200">
+                <div class="w-16 h-16 bg-sky-100 text-sky-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900">Worksheet Submitted!</h3>
+                <p id="modalStudentName" class="text-sm font-medium text-slate-500 mt-1"></p>
+                <div class="my-5 p-4 bg-sky-50 border border-sky-200 rounded-xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-700 block mb-1">Your Total Score</span>
+                    <span id="modalScoreValue" class="text-4xl font-extrabold text-slate-900">0 / 32</span>
+                    <span id="modalPercentage" class="block text-sm font-semibold text-sky-700 mt-1">0%</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mb-6">Review the highlighted feedback and model answers under each section.</p>
+                <button type="button" onclick="document.getElementById('scoreModal').classList.add('hidden')" class="w-full py-3 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-xl shadow transition">
+                    Review Answers
+                </button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="mt-8 pt-3 border-t border-slate-300 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-600 gap-1">
+            <span>General Foundation Programme (GE-3) | UTAS-Ibra</span>
+            <span>Prepared by Muhammad Shahzad | Page 1 of 2</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Structured Multiple-Choice Data for Parts 3, 4, and 5 (Q1 - Q20)
+        const mcqParts = [
+            {
+                title: "PART 3: BODY PARAGRAPH 1 GUIDED BUILDER (ARGUMENTS FOR HIGH SALARY)",
+                instructions: "Read Reason 1 and Reason 2 below, then answer the multiple-choice questions (4 options each) to build Body Paragraph 1.",
+                subgroups: [
+                    {
+                        header: "Reason 1: Financial Security & Meeting Basic Needs",
+                        givenPoint: "A high income allows individuals to pay for housing, healthcare, and family living costs without stress.",
+                        questions: [
+                            {
+                                num: 1,
+                                label: "Q1 (a) Select the best formal signal word to introduce Reason 1:",
+                                options: {
+                                    A: "Some people believe that first...",
+                                    B: "To begin with, there are clear reasons in favor of high salaries, as...",
+                                    C: "I think that money is good because...",
+                                    D: "First of all, I am agree that..."
+                                },
+                                answer: "B",
+                                explanation: "'To begin with, there are clear reasons in favor of...' uses a formal passive/impersonal starter."
+                            },
+                            {
+                                num: 2,
+                                label: "Q2 (b) Select the best supporting/explanation statement for Reason 1:",
+                                options: {
+                                    A: "Money is nice to have so people can buy expensive cars every weekend.",
+                                    B: "High earnings ensure that individuals can comfortably cover essential living expenses and maintain financial stability.",
+                                    C: "Without a job, people cannot eat food or live anywhere.",
+                                    D: "Salary is the only reason anyone goes to work every day."
+                                },
+                                answer: "B",
+                                explanation: "Option B uses precise academic vocabulary ('essential living expenses', 'financial stability')."
+                            },
+                            {
+                                num: 3,
+                                label: "Q3 (c) Select the best signal word to introduce an example for Reason 1:",
+                                options: {
+                                    A: "For example,",
+                                    B: "Like when...",
+                                    C: "As an example of this thing...",
+                                    D: "Look at..."
+                                },
+                                answer: "A",
+                                explanation: "'For example,' is the standard formal academic linker."
+                            },
+                            {
+                                num: 4,
+                                label: "Q4 (d) Select the most relevant example from the sources/context for Reason 1:",
+                                options: {
+                                    A: "A worker who buys luxury clothing online every month.",
+                                    B: "Breadwinners who use higher wages to afford better quality housing, healthcare, and education for their children.",
+                                    C: "Students who prefer studying abroad rather than working.",
+                                    D: "Employees who take long vacations during the summer."
+                                },
+                                answer: "B",
+                                explanation: "Option B directly illustrates meeting essential family and living needs."
+                            }
+                        ]
+                    },
+                    {
+                        header: "Reason 2: Career Prestige & Motivation",
+                        givenPoint: "High earning potential motivates employees to work harder and achieve higher qualifications.",
+                        questions: [
+                            {
+                                num: 5,
+                                label: "Q5 (a) Select the best formal signal word to introduce Reason 2:",
+                                options: {
+                                    A: "Secondly, some people think...",
+                                    B: "Furthermore, it is argued that high financial compensation acts as...",
+                                    C: "Another thing is that...",
+                                    D: "Next point I want to say is..."
+                                },
+                                answer: "B",
+                                explanation: "'Furthermore, it is argued that...' adds a second point with an impersonal academic frame."
+                            },
+                            {
+                                num: 6,
+                                label: "Q6 (b) Select the best supporting/explanation statement for Reason 2:",
+                                options: {
+                                    A: "High salaries encourage workers to put in extra effort and seek professional development to reach top positions.",
+                                    B: "People only work hard when their boss is watching them.",
+                                    C: "Money makes everyone work 20 hours a day without getting tired.",
+                                    D: "Companies should pay everyone the exact same salary regardless of performance."
+                                },
+                                answer: "A",
+                                explanation: "Option A clearly explains how compensation motivates effort and professional development."
+                            },
+                            {
+                                num: 7,
+                                label: "Q7 (c) Select the best signal word to introduce an example for Reason 2:",
+                                options: {
+                                    A: "For instance,",
+                                    B: "An example for this is...",
+                                    C: "Such like...",
+                                    D: "To show this example..."
+                                },
+                                answer: "A",
+                                explanation: "'For instance,' is the formal academic equivalent of 'For example,'."
+                            },
+                            {
+                                num: 8,
+                                label: "Q8 (d) Select the most relevant example from the sources/context for Reason 2:",
+                                options: {
+                                    A: "Professionals in demanding fields such as medicine or engineering who undergo years of training due to high financial rewards.",
+                                    B: "People who quit their jobs to travel the world.",
+                                    C: "Workers who refuse promotions because they do not want responsibility.",
+                                    D: "Employees who enjoy having lunch with their colleagues."
+                                },
+                                answer: "A",
+                                explanation: "Option A directly supports pursuing higher qualifications for financial reward."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "PART 4: BODY PARAGRAPH 2 GUIDED BUILDER (ARGUMENTS FOR JOB SATISFACTION)",
+                instructions: "Read Reason 1 and Reason 2 below, then answer the multiple-choice questions (4 options each) to build Body Paragraph 2.",
+                subgroups: [
+                    {
+                        header: "Reason 1: Mental Health & Reducing Stress",
+                        givenPoint: "Doing enjoyable work protects employees from mental burnout and occupational anxiety.",
+                        questions: [
+                            {
+                                num: 9,
+                                label: "Q9 (a) Select the best formal signal word to introduce Body Paragraph 2 & Reason 1:",
+                                options: {
+                                    A: "On the other hand, there are strong arguments in favor of prioritizing job satisfaction, as...",
+                                    B: "But some people think job satisfaction is better...",
+                                    C: "In my opinion, I disagree with money because...",
+                                    D: "Turning to the other side, I think..."
+                                },
+                                answer: "A",
+                                explanation: "'On the other hand, there are strong arguments in favor of...' formally transitions to the opposing side."
+                            },
+                            {
+                                num: 10,
+                                label: "Q10 (b) Select the best supporting/explanation statement for Reason 1:",
+                                options: {
+                                    A: "Working in a positive and meaningful environment significantly lowers stress levels and improves overall well-being.",
+                                    B: "Unhappy workers always quit after one week of work.",
+                                    C: "Stress is not real if you earn a lot of money.",
+                                    D: "Job satisfaction means sleeping at work instead of doing duties."
+                                },
+                                answer: "A",
+                                explanation: "Option A explains the mental health and stress-reduction benefits formally."
+                            },
+                            {
+                                num: 11,
+                                label: "Q11 (c) Select the best signal word to introduce an example for Reason 1:",
+                                options: {
+                                    A: "A clear illustration of this is...",
+                                    B: "Example for this case is...",
+                                    C: "Like for instance...",
+                                    D: "To see this..."
+                                },
+                                answer: "A",
+                                explanation: "'A clear illustration of this is...' is an advanced academic example starter."
+                            },
+                            {
+                                num: 12,
+                                label: "Q12 (d) Select the most relevant example from the sources/context for Reason 1:",
+                                options: {
+                                    A: "Corporate executives who experience severe exhaustion despite earning high six-figure salaries.",
+                                    B: "People who play video games all day without working.",
+                                    C: "Workers who get promoted every two years.",
+                                    D: "Factory workers who use machines to produce goods."
+                                },
+                                answer: "A",
+                                explanation: "Option A illustrates how high pay without satisfaction can still cause severe burnout."
+                            }
+                        ]
+                    },
+                    {
+                        header: "Reason 2: Long-Term Employee Loyalty & Productivity",
+                        givenPoint: "Satisfied workers stay longer with their employer and produce higher quality work.",
+                        questions: [
+                            {
+                                num: 13,
+                                label: "Q13 (a) Select the best formal signal word to introduce Reason 2:",
+                                options: {
+                                    A: "In addition, it is argued that job satisfaction fosters...",
+                                    B: "Also another reason is that...",
+                                    C: "Beside this, people believe...",
+                                    D: "Second reason against money is..."
+                                },
+                                answer: "A",
+                                explanation: "'In addition, it is argued that...' smoothly introduces the second supporting point."
+                            },
+                            {
+                                num: 14,
+                                label: "Q14 (b) Select the best supporting/explanation statement for Reason 2:",
+                                options: {
+                                    A: "Employees who feel valued and interested in their tasks demonstrate higher commitment and consistency over time.",
+                                    B: "Happy employees never ask for a pay raise.",
+                                    C: "Companies do not care about employee loyalty as long as profits are high.",
+                                    D: "Productivity only depends on working long hours without breaks."
+                                },
+                                answer: "A",
+                                explanation: "Option A explains how feeling valued drives long-term commitment and quality."
+                            },
+                            {
+                                num: 15,
+                                label: "Q15 (c) Select the best signal word to introduce an example for Reason 2:",
+                                options: {
+                                    A: "To illustrate this point,",
+                                    B: "As the example shows that...",
+                                    C: "For example like...",
+                                    D: "In an example..."
+                                },
+                                answer: "A",
+                                explanation: "'To illustrate this point,' is a clean, formal academic transition."
+                            },
+                            {
+                                num: 16,
+                                label: "Q16 (d) Select the most relevant example from the sources/context for Reason 2:",
+                                options: {
+                                    A: "Non-profit or educational staff who remain dedicated to their roles for decades because of personal fulfillment rather than high pay.",
+                                    B: "Workers who change jobs every three months to get small pay increases.",
+                                    C: "Companies that reduce working hours during holidays.",
+                                    D: "Employees who prefer working from home on weekends."
+                                },
+                                answer: "A",
+                                explanation: "Option A directly demonstrates long-term loyalty driven by personal fulfillment."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "PART 5: CONCLUSION & FINAL POSITION BUILDER (Q17 – Q20)",
+                instructions: "Answer the multiple-choice questions below to select formal concluding phrases and clear ways of stating a final position.",
+                subgroups: [
+                    {
+                        header: "",
+                        givenPoint: "",
+                        questions: [
+                            {
+                                num: 17,
+                                label: "Q17 Select the best formal signal phrase to open the conclusion paragraph:",
+                                options: {
+                                    A: "In conclusion, having analyzed both sides of the proposition,...",
+                                    B: "To finish my essay, I want to say that...",
+                                    C: "In the end, as I said before...",
+                                    D: "Final words are that..."
+                                },
+                                answer: "A",
+                                explanation: "'In conclusion, having analyzed both sides of the proposition,...' fits the analytical essay structure."
+                            },
+                            {
+                                num: 18,
+                                label: "Q18 Select the best phrasing for stating a clear position of COMPLETE AGREEMENT (High Salary):",
+                                options: {
+                                    A: "I think money is good so I agree.",
+                                    B: "I completely agree that financial compensation is the most crucial factor, as financial security outweighs workplace enjoyment.",
+                                    C: "Maybe high salary is better, but I am not sure.",
+                                    D: "Some people agree that high salary is important."
+                                },
+                                answer: "B",
+                                explanation: "Option B clearly states 100% agreement using formal vocabulary and a strong justification."
+                            },
+                            {
+                                num: 19,
+                                label: "Q19 Select the best phrasing for stating a clear position of COMPLETE DISAGREEMENT (Job Satisfaction):",
+                                options: {
+                                    A: "I completely disagree with the statement, as long-term mental well-being and job fulfillment are far more vital than money.",
+                                    B: "I am disagree that salary is important.",
+                                    C: "Money cannot buy happiness so I disagree 100%.",
+                                    D: "Job satisfaction is better and money is bad."
+                                },
+                                answer: "A",
+                                explanation: "Option A uses 'completely disagree with' accurately and avoids informal phrasing."
+                            },
+                            {
+                                num: 20,
+                                label: "Q20 Select the best phrasing for stating a QUALIFIED / BALANCED final position:",
+                                options: {
+                                    A: "I agree and disagree at the same time because both are nice.",
+                                    B: "I hold a balanced view that while a baseline salary is necessary for living, true career sustainability depends on job satisfaction.",
+                                    C: "It is impossible to choose between salary and satisfaction.",
+                                    D: "Both sides are equal so students can pick any side."
+                                },
+                                answer: "B",
+                                explanation: "Option B articulates a nuanced, qualified stance using 'I hold a balanced view that while...'."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Render Parts 3, 4, and 5 dynamically
+        function renderMCQs() {
+            const container = document.getElementById('mcqContainer');
+            let html = '';
+
+            mcqParts.forEach(part => {
+                html += `
+                    <div class="mb-7">
+                        <div class="bg-slate-900 text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-md mb-1.5">
+                            ${part.title}
+                        </div>
+                        <p class="text-xs text-slate-600 italic mb-2.5 px-1">${part.instructions}</p>
+                `;
+
+                part.subgroups.forEach(sg => {
+                    if (sg.header) {
+                        html += `
+                            <div class="border-l-4 border-sky-600 bg-sky-50 px-3.5 py-2 rounded-r-md mb-2.5 mt-3 text-xs sm:text-sm">
+                                <p class="font-bold text-slate-900">${sg.header}</p>
+                                <p class="text-slate-700 mt-0.5"><span class="font-semibold">Given Point:</span> ${sg.givenPoint}</p>
+                            </div>
+                        `;
+                    }
+
+                    html += `<div class="space-y-2.5 text-xs sm:text-sm mb-3">`;
+
+                    sg.questions.forEach(q => {
+                        html += `
+                            <div id="q${q.num}-box" class="border border-slate-300 bg-slate-50/70 rounded-md p-3.5 transition">
+                                <p class="font-semibold text-slate-900 mb-2 leading-relaxed">${q.label}</p>
+                                <div class="space-y-1.5 pl-1 sm:pl-3">
+                        `;
+
+                        Object.entries(q.options).forEach(([letter, text]) => {
+                            html += `
+                                <label class="option-label flex items-start gap-2.5 p-2 rounded-md border border-slate-200 bg-white">
+                                    <input type="radio" name="q${q.num}" value="${letter}" class="mt-0.5 h-4 w-4 text-sky-600 focus:ring-sky-500">
+                                    <span><strong class="font-bold text-slate-800">${letter})</strong> ${text}</span>
+                                </label>
+                            `;
+                        });
+
+                        html += `
+                                </div>
+                                <p id="q${q.num}-feedback" class="hidden mt-2 pl-2 text-xs font-semibold"></p>
+                            </div>
+                        `;
+                    });
+
+                    html += `</div>`;
+                });
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Helper for evaluating open-ended guided completions
+        function matchesConcepts(inputStr, keywordGroups, minWords = 1) {
+            const clean = inputStr.toLowerCase().trim().replace(/[.,!?;:"']+$/g, '').replace(/\s+/g, ' ');
+            const words = clean.split(' ').filter(Boolean);
+            if (words.length < minWords) return false;
+            return keywordGroups.some(group => group.every(kw => clean.includes(kw)));
+        }
+
+        // Validate all 32 items and compute total score out of 32
+        function checkWorksheet() {
+            const missing = [];
+
+            // Check Part 1 (5 inputs)
+            for (let i = 1; i <= 5; i++) {
+                if (!document.getElementById(`p1_${i}-input`).value.trim()) missing.push(`Part 1 #${i}`);
+            }
+            // Check Part 2 (4 inputs: #1, #2, #4, #5)
+            [1, 2, 4, 5].forEach(i => {
+                if (!document.getElementById(`p2_${i}-input`).value.trim()) missing.push(`Part 2 #${i}`);
+            });
+            // Check Parts 3-5 MCQs (Q1-Q20)
+            for (let i = 1; i <= 20; i++) {
+                if (!document.querySelector(`input[name="q${i}"]:checked`)) missing.push(`Q${i}`);
+            }
+            // Check Final Conclusion Frame (3 inputs)
+            for (let i = 1; i <= 3; i++) {
+                if (!document.getElementById(`c${i}-input`).value.trim()) missing.push(`Conclusion Blank ${i}`);
+            }
+
+            const validationAlert = document.getElementById('validationAlert');
+            if (missing.length > 0) {
+                document.getElementById('validationMessage').textContent =
+                    `Please complete all items before submitting. Missing: ${missing.join(', ')}.`;
+                validationAlert.classList.remove('hidden');
+                validationAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            validationAlert.classList.add('hidden');
+
+            let score = 0;
+            const total = 32;
+
+            // Grade Part 1
+            const part1Rubric = {
+                p1_1: {
+                    groups: [['job satisfaction'], ['satisfaction'], ['workplace happiness'], ['fulfillment']],
+                    minWords: 1,
+                    model: 'job satisfaction'
+                },
+                p1_2: {
+                    groups: [['job satisfaction'], ['satisfaction'], ['workplace happiness'], ['fulfillment'], ['enjoy']],
+                    minWords: 2,
+                    model: 'personal job satisfaction / workplace happiness'
+                },
+                p1_3: {
+                    groups: [['conclusion']],
+                    minWords: 1,
+                    model: 'conclusion'
+                },
+                p1_4: {
+                    groups: [['salary'], ['financial'], ['compensation'], ['pay'], ['income'], ['wage']],
+                    minWords: 2,
+                    model: 'high financial compensation / earning a high salary'
+                },
+                p1_5: {
+                    groups: [['job satisfaction'], ['satisfaction'], ['fulfillment'], ['happiness']],
+                    minWords: 2,
+                    model: 'job satisfaction / workplace fulfillment'
+                }
+            };
+
+            Object.entries(part1Rubric).forEach(([id, rule]) => {
+                const val = document.getElementById(`${id}-input`).value;
+                const box = document.getElementById(`${id}-box`);
+                const fb = document.getElementById(`${id}-feedback`);
+                const ok = matchesConcepts(val, rule.groups, rule.minWords);
+                fb.classList.remove('hidden');
+                if (ok) {
+                    score++;
+                    box.classList.add('status-correct');
+                    box.classList.remove('status-incorrect');
+                    fb.textContent = `✓ Correct! Model answer: "${rule.model}"`;
+                    fb.className = 'mt-1.5 text-xs font-semibold text-emerald-700';
+                } else {
+                    box.classList.add('status-incorrect');
+                    box.classList.remove('status-correct');
+                    fb.textContent = `✗ Needs revision. Model answer: "${rule.model}"`;
+                    fb.className = 'mt-1.5 text-xs font-semibold text-rose-700';
+                }
+            });
+
+            // Grade Part 2 (#1, #2, #4, #5)
+            const part2Rubric = {
+                p2_1: {
+                    groups: [['security'], ['stability'], ['living'], ['standard'], ['comfort'], ['needs'], ['expenses']],
+                    minWords: 2,
+                    model: 'financial security / a comfortable standard of living'
+                },
+                p2_2: {
+                    groups: [['afford'], ['pay'], ['cover'], ['housing'], ['healthcare'], ['education'], ['family'], ['expenses'], ['invest'], ['save']],
+                    minWords: 2,
+                    model: 'afford essential expenses such as housing and healthcare'
+                },
+                p2_4: {
+                    groups: [['morale'], ['health'], ['stress'], ['well-being'], ['wellbeing'], ['productivity'], ['motivation'], ['happiness'], ['loyalty'], ['performance']],
+                    minWords: 2,
+                    model: 'higher morale, better health, and lower stress'
+                },
+                p2_5: {
+                    groups: [['burnout'], ['fatigue'], ['stress'], ['anxiety'], ['exhaustion'], ['depression'], ['turnover'], ['quitting']],
+                    minWords: 2,
+                    model: 'burnout and mental fatigue'
+                }
+            };
+
+            Object.entries(part2Rubric).forEach(([id, rule]) => {
+                const val = document.getElementById(`${id}-input`).value;
+                const box = document.getElementById(`${id}-box`);
+                const fb = document.getElementById(`${id}-feedback`);
+                const ok = matchesConcepts(val, rule.groups, rule.minWords);
+                fb.classList.remove('hidden');
+                if (ok) {
+                    score++;
+                    box.classList.add('status-correct');
+                    box.classList.remove('status-incorrect');
+                    fb.textContent = `✓ Correct! Model answer: "${rule.model}"`;
+                    fb.className = 'mt-1.5 text-xs font-semibold text-emerald-700';
+                } else {
+                    box.classList.add('status-incorrect');
+                    box.classList.remove('status-correct');
+                    fb.textContent = `✗ Needs revision. Model answer: "${rule.model}"`;
+                    fb.className = 'mt-1.5 text-xs font-semibold text-rose-700';
+                }
+            });
+
+            // Grade Parts 3-5 MCQs (Q1-Q20)
+            mcqParts.forEach(part => {
+                part.subgroups.forEach(sg => {
+                    sg.questions.forEach(q => {
+                        const selected = document.querySelector(`input[name="q${q.num}"]:checked`).value;
+                        const box = document.getElementById(`q${q.num}-box`);
+                        const fb = document.getElementById(`q${q.num}-feedback`);
+                        fb.classList.remove('hidden');
+                        if (selected === q.answer) {
+                            score++;
+                            box.classList.add('status-correct');
+                            box.classList.remove('status-incorrect');
+                            fb.textContent = `✓ Correct (${q.answer})! ${q.explanation}`;
+                            fb.className = 'mt-2 pl-2 text-xs font-semibold text-emerald-700';
+                        } else {
+                            box.classList.add('status-incorrect');
+                            box.classList.remove('status-correct');
+                            fb.textContent = `✗ Incorrect (You selected ${selected}). Correct answer: ${q.answer}. ${q.explanation}`;
+                            fb.className = 'mt-2 pl-2 text-xs font-semibold text-rose-700';
+                        }
+                    });
+                });
+            });
+
+            // Grade Final Conclusion Frame (3 blanks)
+            const c1Val = document.getElementById('c1-input').value;
+            const c2Val = document.getElementById('c2-input').value;
+            const c3Val = document.getElementById('c3-input').value;
+
+            const c1Ok = matchesConcepts(c1Val, [['security'], ['stability'], ['living'], ['expenses'], ['comfort'], ['needs'], ['financial']], 2);
+            const c2Ok = matchesConcepts(c2Val, [['health'], ['well-being'], ['wellbeing'], ['happiness'], ['burnout'], ['stress'], ['productivity'], ['loyalty'], ['fulfillment'], ['motivation']], 2);
+            const c3Ok = matchesConcepts(c3Val, [['agree'], ['disagree'], ['salary'], ['satisfaction'], ['balanced'], ['vital'], ['important'], ['crucial'], ['necessary'], ['essential']], 4);
+
+            let concPoints = (c1Ok ? 1 : 0) + (c2Ok ? 1 : 0) + (c3Ok ? 1 : 0);
+            score += concPoints;
+
+            const concBox = document.getElementById('conc-box');
+            const concFb = document.getElementById('conc-feedback');
+            concFb.classList.remove('hidden');
+            if (concPoints === 3) {
+                concBox.classList.add('status-correct');
+                concBox.classList.remove('status-incorrect');
+                concFb.textContent = `✓ Full marks (3 / 3)! Your conclusion summarizes both arguments and states a clear final stance.`;
+                concFb.className = 'mt-2 text-xs font-semibold text-emerald-700';
+            } else {
+                concBox.classList.add('status-incorrect');
+                concBox.classList.remove('status-correct');
+                concFb.textContent = `You earned ${concPoints} / 3 points here. Model completion: "...provides financial security and stability, job satisfaction plays a vital role in maintaining mental well-being and long-term motivation. Ultimately, I hold the position that while a baseline salary is necessary, job satisfaction is more important for a fulfilling career."`;
+                concFb.className = 'mt-2 text-xs font-semibold text-rose-700';
+            }
+
+            // Show total score out of 32
+            const pct = Math.round((score / total) * 100);
+            const banner = document.getElementById('scoreBanner');
+            document.getElementById('scoreText').textContent = `Total Score: ${score} / ${total} (${pct}%)`;
+            banner.classList.remove('hidden');
+
+            const studentName = document.getElementById('studentName').value.trim();
+            document.getElementById('modalStudentName').textContent = studentName ? `Student: ${studentName}` : '';
+            document.getElementById('modalScoreValue').textContent = `${score} / ${total}`;
+            document.getElementById('modalPercentage').textContent = `${pct}%`;
+            document.getElementById('scoreModal').classList.remove('hidden');
+        }
+
+        // Reset all inputs and feedback
+        function resetWorksheet() {
+            document.getElementById('essayWorksheetForm').reset();
+            const boxes = document.querySelectorAll('[id$="-box"]');
+            boxes.forEach(b => b.classList.remove('status-correct', 'status-incorrect'));
+            const fbs = document.querySelectorAll('[id$="-feedback"]');
+            fbs.forEach(f => f.classList.add('hidden'));
+            document.getElementById('scoreBanner').classList.add('hidden');
+            document.getElementById('validationAlert').classList.add('hidden');
+            document.getElementById('scoreModal').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderMCQs);
+    </script>
+</body>
+</html>
